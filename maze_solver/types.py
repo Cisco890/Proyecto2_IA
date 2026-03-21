@@ -10,6 +10,7 @@ Pos = Tuple[int, int]  # (row, col)
 class SearchResult:
     algorithm: str
     heuristic: Optional[str]
+    run_type: str
     start: Pos
     goal: Optional[Pos]
     path: list[Pos]

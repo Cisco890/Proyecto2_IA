@@ -25,6 +25,7 @@ def _finalize(
     *,
     algorithm: str,
     heuristic: Optional[str],
+    run_type: str,
     start: Pos,
     goal: Optional[Pos],
     path: list[Pos],
@@ -37,6 +38,7 @@ def _finalize(
     return SearchResult(
         algorithm=algorithm,
         heuristic=heuristic,
+        run_type=run_type,
         start=start,
         goal=goal,
         path=path,
@@ -47,7 +49,12 @@ def _finalize(
     )
 
 
-def bfs(maze: Maze, start: Pos, observer: Optional[ObserverFn] = None) -> SearchResult:
+def bfs(
+    maze: Maze,
+    start: Pos,
+    observer: Optional[ObserverFn] = None,
+    run_type: str = "base",
+) -> SearchResult:
     t0 = perf_counter()
     q: deque[Pos] = deque([start])
     came_from: dict[Pos, Pos] = {}
@@ -87,6 +94,7 @@ def bfs(maze: Maze, start: Pos, observer: Optional[ObserverFn] = None) -> Search
     return _finalize(
         algorithm="BFS",
         heuristic=None,
+        run_type=run_type,
         start=start,
         goal=goal,
         path=path,
@@ -96,7 +104,12 @@ def bfs(maze: Maze, start: Pos, observer: Optional[ObserverFn] = None) -> Search
     )
 
 
-def dfs(maze: Maze, start: Pos, observer: Optional[ObserverFn] = None) -> SearchResult:
+def dfs(
+    maze: Maze,
+    start: Pos,
+    observer: Optional[ObserverFn] = None,
+    run_type: str = "base",
+) -> SearchResult:
     t0 = perf_counter()
     stack: list[Pos] = [start]
     came_from: dict[Pos, Pos] = {}
@@ -138,6 +151,7 @@ def dfs(maze: Maze, start: Pos, observer: Optional[ObserverFn] = None) -> Search
     return _finalize(
         algorithm="DFS",
         heuristic=None,
+        run_type=run_type,
         start=start,
         goal=goal,
         path=path,
@@ -153,6 +167,7 @@ def greedy_best_first(
     h: HeuristicFn,
     heuristic_name: str,
     observer: Optional[ObserverFn] = None,
+    run_type: str = "base",
 ) -> SearchResult:
     t0 = perf_counter()
     counter = 0
@@ -198,6 +213,7 @@ def greedy_best_first(
     return _finalize(
         algorithm="Greedy",
         heuristic=heuristic_name,
+        run_type=run_type,
         start=start,
         goal=goal,
         path=path,
@@ -213,6 +229,7 @@ def a_star(
     h: HeuristicFn,
     heuristic_name: str,
     observer: Optional[ObserverFn] = None,
+    run_type: str = "base",
 ) -> SearchResult:
     t0 = perf_counter()
     counter = 0
@@ -270,6 +287,7 @@ def a_star(
     return _finalize(
         algorithm="A*",
         heuristic=heuristic_name,
+        run_type=run_type,
         start=start,
         goal=goal,
         path=path,

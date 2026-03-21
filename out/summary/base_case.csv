@@ -1,0 +1,7 @@
+algorithm,heuristic,length,nodes,time_ms,branching
+BFS,,128.0,665,1.0981,2.521805
+DFS,,128.0,465,0.8475,2.133333
+Greedy,manhattan,128.0,240,0.6615,2.4875
+Greedy,euclidean,132.0,402,1.1059,2.679104
+A*,manhattan,128.0,533,1.8684,2.637899
+A*,euclidean,128.0,598,1.7543,2.568562

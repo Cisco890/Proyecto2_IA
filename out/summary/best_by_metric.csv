@@ -1,0 +1,4 @@
+metric,algorithm,heuristic,value
+menor_tiempo,BFS,,0.5251
+menor_nodos,A*,euclidean,342.0
+menor_longitud,,,N/A
